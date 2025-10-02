@@ -1,0 +1,41 @@
+generator client {
+provider = "prisma-client-js"
+}
+
+
+datasource db {
+provider = "sqlite"
+url = env("DATABASE_URL")
+}
+
+
+model User {
+id String @id @default(cuid())
+email String @unique
+name String?
+passwordHash String
+role Role @default(MEMBER)
+createdAt DateTime @default(now())
+sessions Session[]
+}
+
+
+enum Role {
+ADMIN
+COACH
+MEMBER
+}
+
+
+model Session { // Exemple de session d'entraînement
+id String @id @default(cuid())
+title String
+date DateTime
+location String
+team String?
+notes String?
+createdById String
+createdBy User @relation(fields: [createdById], references: [id])
+createdAt DateTime @default(now())
+}
+
